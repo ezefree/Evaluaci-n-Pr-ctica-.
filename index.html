@@ -1,0 +1,79 @@
+<!DOCTYPE html> 
+<html lang="es"> 
+<head>
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- ADAPTA A PANTALLAS -->
+  <title>Cambiador de Colores</title> <!-- TÍTULO D-->
+
+  <!-- ==== CSS ==== -->
+  <style>
+    body {
+      display: flex; /* CENTRA TODO */
+      flex-direction: column; /* ELEMENTOS UNO DEBAJO DEL OTRO */
+      justify-content: center; /* CENTRA VERTICALMENTE */
+      align-items: center; /* CENTRA HORIZONTALMENTE */
+      height: 100vh; /* OCUPA TODA LA PANTALLA */
+      transition: background-color 0.6s ease, color 0.6s ease; /* TRANSICIÓN SUAVE */
+      font-family: Arial, sans-serif; /* TIPO DE LETRA */
+    }
+
+    h1 {
+      margin-bottom: 20px; /* ESPACIO DEBAJO DEL TÍTULO */
+    }
+
+    button {
+      font-size: 18px; /* TAMAÑO DEL TEXTO */
+      padding: 15px 25px; /* TAMAÑO DEL BOTÓN */
+      margin: 10px; /* ESPACIO ENTRE BOTONES */
+      border: none; /* SIN BORDE */
+      border-radius: 10px; /* BORDES REDONDEADOS */
+      cursor: pointer; /* MANITO AL PASAR */
+      transition: transform 0.2s; /* SUAVIZA ANIMACIÓN */
+    }
+
+    button:hover {
+      transform: scale(1.1); /* AGRANDA AL PASAR EL MOUSE */
+    }
+
+    /* COLORES DE LOS BOTONES */
+    #azul { background-color: lightblue; }
+    #rojo { background-color: lightcoral; }
+    #verde { background-color: lightgreen; }
+    #aleatorio { background-color: lightgray; }
+  </style>
+</head>
+
+<body>
+  <!-- ==== HTML ==== -->
+  <h1 id="titulo">Hola Mundo </h1> <!-- TÍTULO -->
+
+  <!-- BOTONES DE COLORES -->
+  <button id="aleatorio">Color Aleatorio</button>
+  <button id="azul">Azul</button>
+  <button id="rojo">Rojo</button>
+  <button id="verde">Verde</button>
+
+  <!-- ==== JAVASCRIPT ==== -->
+  <script>
+    const titulo = document.getElementById("titulo"); // GUARDA EL TÍTULO
+
+    // FUNCIÓN QUE CAMBIA EL COLOR DEL FONDO Y AJUSTA EL COLOR DEL TEXTO
+    function cambiarFondo(color) {
+      document.body.style.backgroundColor = color; // CAMBIA EL FONDO
+      titulo.style.color = (color === "lightcoral") ? "white" : "black"; // AJUSTA CONTRASTE
+    }
+
+    // FUNCIÓN PARA GENERAR COLOR ALEATORIO HEXADECIMAL
+    function colorAleatorio() {
+      return "#" + Math.floor(Math.random() * 16777215).toString(16); // CREA COLOR ALEATORIO
+    }
+
+    // BOTONES QUE CAMBIAN EL COLOR DEL FONDO
+    document.getElementById("azul").onclick = () => cambiarFondo("lightcoral");  // BOTÓN AZUL
+    document.getElementById("rojo").onclick = () => cambiarFondo("lightblue"); // BOTÓN ROJO
+    document.getElementById("verde").onclick = () => cambiarFondo("lightgreen");// BOTÓN VERDE
+    // BOTÓN COLOR ALEATORIO
+    document.getElementById("aleatorio").onclick = () => cambiarFondo(colorAleatorio());
+  </script>
+</body>
+</html>
